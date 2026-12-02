@@ -20,8 +20,8 @@ export const Route = createFileRoute("/")({
 
 const steps = [
   { icon: "✉️", title: "Enter your email address", sub: "For notifications and rewards" },
-  { icon: "✓", title: "Complete 20 qualifying deals", sub: "Across five required levels" },
-  { icon: "💰", title: "Submit your reward claim", sub: "Verification and eligibility required" },
+  { icon: "✓", title: "Complete 2-3 simple offers", sub: "The more you do, the more you earn" },
+  { icon: "💰", title: "Receive your Venmo reward", sub: "Sent directly to your account" },
 ];
 
 function Index(): React.JSX.Element {
