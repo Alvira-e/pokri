@@ -42,8 +42,7 @@ function Index(): React.JSX.Element {
           $750 Venmo Holiday Reward
         </h1>
         <p className="mt-1.5 text-center text-[0.9rem] leading-snug text-muted-foreground">
-          Eligible U.S. residents only. Complete 20 qualifying sponsored deals across five levels within 60 days of your first completed deal, subject to applicable extensions. Some deals require purchases or paid subscriptions. Registration alone does not qualify. Terms apply.
-        </p>
+Explore the offer and complete simple tasks to claim        </p>
         <div className="mt-4 flex items-center gap-2.5 text-[0.65rem] font-semibold tracking-[0.28em] text-foreground">
           <span className="size-2 rounded-full bg-foreground" />
           HOW IT WORKS
