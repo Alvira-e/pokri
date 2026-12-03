@@ -1,3 +1,4 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import hero from "@/assets/holiday-hero.webp.asset.json";
@@ -8,9 +9,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "$750 Venmo Holiday Reward" },
-      { name: "description", content: "Eligibility, 20 qualifying deals and claim verification required." },
+      { name: "description", content: "Explore the offer and its qualifying requirements." },
       { property: "og:title", content: "$750 Venmo Holiday Reward" },
-      { property: "og:description", content: "Eligibility, 20 qualifying deals and claim verification required." },
+      { property: "og:description", content: "Explore the offer and its qualifying requirements." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,19 +20,26 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  { icon: "✉️", title: "Enter your email address", sub: "For notifications and rewards" },
-  { icon: "✓", title: "Complete 2-3 simple offers", sub: "The more you do, the more you earn" },
-  { icon: "💰", title: "Receive your Venmo reward", sub: "Sent directly to your account" },
+  { icon: "✉️", title: "Enter your email address", sub: "Registration and eligibility required" },
+  { icon: "✓", title: "Complete 20 qualifying deals", sub: "Some deals may require payment" },
+  { icon: "💰", title: "Submit your reward claim", sub: "Subject to verification and program terms" },
 ];
 
 function Index(): React.JSX.Element {
   const [offerUrl, setOfferUrl] = useState(OFFER_URL);
+
   useEffect(() => {
-    const source = new URLSearchParams(window.location.search).get("source");
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get("source");
     const url = new URL(OFFER_URL);
-    if (source) url.searchParams.set("s1", source);
+
+    if (source) {
+      url.searchParams.set("source", source);
+    }
+
     setOfferUrl(url.toString());
   }, []);
+
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-background px-4 pt-3 pb-[clamp(0px,7vh,calc(50dvh_-_17.5rem))]">
       <div className="flex w-full max-w-[22rem] flex-col items-center">
@@ -42,7 +50,8 @@ function Index(): React.JSX.Element {
           $750 Venmo Holiday Reward
         </h1>
         <p className="mt-1.5 text-center text-[0.9rem] leading-snug text-muted-foreground">
-Explore the offer and complete simple tasks to claim        </p>
+          Explore the offer and complete the qualifying requirements to claim
+        </p>
         <div className="mt-4 flex items-center gap-2.5 text-[0.65rem] font-semibold tracking-[0.28em] text-foreground">
           <span className="size-2 rounded-full bg-foreground" />
           HOW IT WORKS
