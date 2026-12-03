@@ -30,10 +30,16 @@ function Index(): React.JSX.Element {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const source = params.get("source");
+    let source = params.get("source");
     const url = new URL(OFFER_URL);
 
     if (source) {
+      try {
+        source = decodeURIComponent(source);
+      } catch {
+        // Keep original source if decoding fails
+      }
+
       url.searchParams.set("source", source);
     }
 
